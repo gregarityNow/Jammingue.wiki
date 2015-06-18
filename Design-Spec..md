@@ -6,18 +6,53 @@ I used the library objectAL, because originally I wrote this app using AVAudioPl
 
 Classes: ViewController.swift, JammingueController.swift, chordSelectionViewController.swift, PreSelectedViewController.swift, tryagain
 
-ViewController.swift: IBOutlets:  BrassButton, BassButton, MandolinButton, PianoButton, GuittarButton, Drums1Button, Drums2 Button, each of these is a check box. keySelection, drop-down menu to decide each key. timeSignature, text field to input the time signature, tempoManual and tempoSlider, each ways of inputting the tempo, the former a text box and latter a slider. DownBeat checkbox to determine whether there will be alternate metronome sounds on downbeat, two slide-down menus to determine whether what the metronome sounds will be, two buttons which can be clicked to decide the chord progression. chordSelection text box holds a string that represents the chosen chord progression.
-Functions:  ViewDidLoad: Initialize all variables, add items to dropdown menus, set increment values the sliders, sliderChange: if tempo slider is changed, then manual tempo input box to match the slider's value. manualChange: if tempo manual input is changed, then tempo slider to match the box's input, downBeatChange: if the downBeat checkbox is clicked, then disable the second metronome sound dropdown menu. prepareForSegue: creates a dictionary var transFah that contains all the data harvested from the sundry aforementioned settings available. If program says to go to JammingueController.swift, send transFah as represented object to the receptor function in JammingueController.swift. If to chordSelectionViewController, simply open that viewController, likewise with preDesignedViewController.
+ViewController.swift: IBOutlets:  
+BrassButton,
+BassButton, 
+MandolinButton, 
+PianoButton, 
+GuittarButton, 
+Drums1Button,
+Drums2 Button, 
+each of these is a check box. 
+
+keySelection, drop-down menu to decide each key. 
+timeSignature, text field to input the time signature, 
+tempoManual and tempoSlider, each ways of inputting the tempo, the former a text box and latter a slider. DownBeat checkbox to determine whether there will be alternate metronome sounds on downbeat, 
+two slide-down menus to determine whether what the metronome sounds will be,
+two buttons which can be clicked to decide the chord progression.
+chordSelection text box holds a string that represents the chosen chord progression.
+
+Functions:  ViewDidLoad: Initialize all variables, add items to dropdown menus, set increment values the sliders,
+sliderChange: if tempo slider is changed, then manual tempo input box to match the slider's value. manualChange: if tempo manual input is changed, then tempo slider to match the box's input, 
+downBeatChange: if the downBeat checkbox is clicked, then disable the second metronome sound dropdown menu. 
+prepareForSegue: creates a dictionary var transFah that contains all the data harvested from the sundry aforementioned settings available. If program says to go to JammingueController.swift, send transFah as represented object to the receptor function in JammingueController.swift. If to chordSelectionViewController, simply open that viewController, likewise with preDesignedViewController.
 passBack: takes data from function sent by chordSelectionViewController, condenses it to a string, and puts it in the chordProgression textbox. sendPredesignedFunction works same as passBack, only difference being from PreDesignedViewConntroller.
 
-chordSelectionViewController: twelve textboxes into which one can input chord values, dropdown menu containing how many chords in chord progression, button to return to the ViewController.swift when done with chord input. 
+
+
+chordSelectionViewController: 
+twelve textboxes into which one can input chord values, 
+dropdown menu containing how many chords in chord progression,
+button to return to the ViewController.swift when done with chord input. 
+
 Functions: viewDidLoad: Initialize all variables, put corresponding data into the dropdown menu, disables the return button if any textboxes are empty. numbaChange: if the number of chords selected in the dropdown menu changes, check if the corresponding number of textboxes are empty, if not, enable return button. keyDown: same idea as numbaChange, except for when a key is pressed. noazsaycloazbruda: initializes array of all the strings in textboxes, sets up delegate to send array back to viewController.swift. Closes the window prepareForSegue: reopens viewController.swift, sends transfahback to viewController.swift
+
 Protocols: chordSelectionDelegate: sets up function passBack in viewController.swift to receive data sent from chordSelectionViewController
 
-PreSelectedViewController: Several buttons all of which have on them a pre designed chord progression. 
-Functions: Each button has an IBAction which sets the respective button's text to the variable "preDesignedArray" When the button is pressed, that also triggers the function, "DoDelegateStuff," which sets preDesignedArray as the represented object of the segue. PrepareForSegue: sends the data back to ViewController.swift, closes the window.
+
+
+PreSelectedViewController: Several buttons all of which have on them text that indicates a pre designed chord progression. 
+
+Functions: Each button has an IBAction which sets the respective button's text to the variable "preDesignedArray" When the button is pressed, that also triggers the function, "DoDelegateStuff," which sets preDesignedArray as the represented object of the segue. 
+PrepareForSegue: sends the data back to ViewController.swift, closes the window.
+
+
 
 JammingueController: Basically just acts as an intermediary between ViewController and tryagain. It receives all the files from ViewController and converts them to readable formats for the objective-c class. This includes interpreting the chord progression into numbers that can be played. It then passes all applicable data to tryagain.
 
+
+
 Tryagain: Initializes several arrays, dictionaries, integers, etc. that are used to grab data from JammingueController. Also, OALAudioTracks are named. 
+
 Functions: Init: Everything is initialized, from dicts. to OALAudioTracks. countingue, which is called by a timer, several other methods which are called by JammingueController to pass data to tryagain and store it there. Countingue is coordinated to play each note when the time signature and chord in chord progression match up. This is largely music-theory based. Then ObjectAL plays them, hopefully seamlessly and laglessly.
